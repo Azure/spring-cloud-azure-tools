@@ -14,6 +14,8 @@ This tool set aims to automate the process of testing compatibility of Spring Cl
 - [Upgrade the dependency versions](https://github.com/Azure/spring-cloud-azure-tools/actions/workflows/update-spring-dependencies.yml) of Spring Cloud Azure that are managed by Spring Boot and Spring Cloud.
 - Run compatibility tests in the `azure-sdk-for-java` repo, see the [job definition](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/spring/compatibility-tests.yml).
 
+The dependency update, support file update, and [Spring Boot RC test](./.github/workflows/test-spring-boot-rc-version.yml) workflows use Temurin JDK 11 to build and run the tools in this repository.
+
 See [this](./automate-test-spring-boot-and-spring-cloud-compatibility.md) for details about the automation process.
 
 ## Contributing
