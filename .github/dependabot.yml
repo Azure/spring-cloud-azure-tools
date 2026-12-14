@@ -6,7 +6,7 @@ updates:
       github-actions:
         patterns: ["*"]
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
 
@@ -15,9 +15,9 @@ updates:
       - "/"
       - "/spring-reference-intellij"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
 
   - package-ecosystem: "docker"
     directory: "/asa-sample-helloworld"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
