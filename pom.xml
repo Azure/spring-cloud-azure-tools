@@ -16,7 +16,7 @@
   <properties>
     <java.version>17</java.version>
     <maven-components.version>3.10.1</maven-components.version>
-    <maven-resolver.version>2.0.25</maven-resolver.version>
+    <maven-resolver.version>2.0.27</maven-resolver.version>
     <initializr-version-resolver.version>0.25.0</initializr-version-resolver.version>
     <jsoup.version>1.24.1</jsoup.version>
   </properties>
