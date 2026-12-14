@@ -2,9 +2,9 @@ package com.azure.spring.dev.tools;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.util.DefaultUriBuilderFactory;
 
 @SpringBootApplication
 public class SpringCloudAzureDevToolsApplication {
@@ -14,8 +14,9 @@ public class SpringCloudAzureDevToolsApplication {
 	}
 
     @Bean
-    public RestTemplate restTemplate(RestTemplateBuilder builder) {
-        return builder.build();
-
+    public RestClient restClient(RestClient.Builder builder) {
+        DefaultUriBuilderFactory uriBuilderFactory = new DefaultUriBuilderFactory();
+        uriBuilderFactory.setEncodingMode(DefaultUriBuilderFactory.EncodingMode.URI_COMPONENT);
+        return builder.uriBuilderFactory(uriBuilderFactory).build();
     }
 }

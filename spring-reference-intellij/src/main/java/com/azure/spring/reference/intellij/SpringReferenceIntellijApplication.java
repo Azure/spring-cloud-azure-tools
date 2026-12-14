@@ -22,15 +22,15 @@ import com.azure.spring.reference.intellij.records.CompatibilityMapping;
 import com.azure.spring.reference.intellij.records.Feature;
 import com.azure.spring.reference.intellij.records.ServiceEntry;
 import com.azure.spring.reference.intellij.records.SpringProperties;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.dataformat.yaml.YAMLMapper;
+import tools.jackson.dataformat.yaml.YAMLWriteFeature;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -101,12 +101,10 @@ public class SpringReferenceIntellijApplication implements CommandLineRunner {
     @Override
     public void run(String... args) {
         List<ServiceEntry> result = properties.getServices().stream().map(this::buildServiceEntry).toList();
-        ObjectMapper objectMapper = new ObjectMapper(
-            new YAMLFactory()
-                //                .configure(YAMLGenerator.Feature.SPLIT_LINES, false)
-                .configure(YAMLGenerator.Feature.LITERAL_BLOCK_STYLE, true)
-                .configure(YAMLGenerator.Feature.MINIMIZE_QUOTES, true)
-        );
+        YAMLMapper objectMapper = YAMLMapper.builder()
+            .disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+            .enable(YAMLWriteFeature.LITERAL_BLOCK_STYLE, YAMLWriteFeature.MINIMIZE_QUOTES)
+            .build();
         try {
             File resultFile = new File("./spring-reference-intellij/spring-reference.yaml");
             if (!resultFile.exists()) {

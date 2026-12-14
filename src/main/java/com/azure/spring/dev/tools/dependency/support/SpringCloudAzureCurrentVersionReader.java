@@ -1,7 +1,7 @@
 package com.azure.spring.dev.tools.dependency.support;
 
 import com.azure.spring.dev.tools.dependency.configuration.DependencyProperties;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 
 import java.util.regex.Matcher;
@@ -17,13 +17,13 @@ public class SpringCloudAzureCurrentVersionReader {
         Pattern.compile("(org.springframework.boot:spring-boot-dependencies;)([.\\-\\w]+)");
     static final Pattern SPRING_CLOUD_DEPENDENCIES_PATTERN =
         Pattern.compile("(org.springframework.cloud:spring-cloud-dependencies;)([.\\-\\w]+)");
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final String externalDependenciesFileUrl;
     private String externalDependenciesFileContent;
 
-    public SpringCloudAzureCurrentVersionReader(RestTemplate restTemplate,
+    public SpringCloudAzureCurrentVersionReader(RestClient restClient,
                                                 DependencyProperties dependencyProperties) {
-        this.restTemplate = restTemplate;
+        this.restClient = restClient;
         this.externalDependenciesFileUrl = dependencyProperties.getAzure().getExternalDependenciesFileUrl();
     }
 
@@ -63,8 +63,8 @@ public class SpringCloudAzureCurrentVersionReader {
      */
     private String getExternalDependenciesFileContent() {
         if (this.externalDependenciesFileContent == null) {
-            this.externalDependenciesFileContent = this.restTemplate.getForObject(this.externalDependenciesFileUrl,
-                String.class);
+            this.externalDependenciesFileContent =
+                this.restClient.get().uri(this.externalDependenciesFileUrl).retrieve().body(String.class);
         }
         return this.externalDependenciesFileContent;
     }

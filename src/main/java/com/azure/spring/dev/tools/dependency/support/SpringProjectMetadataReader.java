@@ -6,7 +6,7 @@ import com.azure.spring.dev.tools.dependency.metadata.maven.VersionParser;
 import com.azure.spring.dev.tools.dependency.metadata.spring.ProjectRelease;
 import com.azure.spring.dev.tools.dependency.metadata.spring.ReleaseStatus;
 import com.azure.spring.dev.tools.dependency.metadata.spring.SpringReleaseMetadata;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Comparator;
 import java.util.List;
@@ -18,12 +18,12 @@ import java.util.Optional;
  */
 public class SpringProjectMetadataReader {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final DependencyProperties properties;
 
-    public SpringProjectMetadataReader(RestTemplate restTemplate,
+    public SpringProjectMetadataReader(RestClient restClient,
                                        DependencyProperties dependencyProperties) {
-        this.restTemplate = restTemplate;
+        this.restClient = restClient;
         this.properties = dependencyProperties;
     }
 
@@ -33,8 +33,8 @@ public class SpringProjectMetadataReader {
      */
     public List<ProjectRelease> getProjectReleases() {
 
-        SpringReleaseMetadata metadata = restTemplate.getForObject(properties.getMetadata().getUrl(),
-            SpringReleaseMetadata.class);
+        SpringReleaseMetadata metadata =
+            restClient.get().uri(properties.getMetadata().getUrl()).retrieve().body(SpringReleaseMetadata.class);
 
         Objects.requireNonNull(metadata);
 

@@ -3,20 +3,20 @@ package com.azure.spring.dev.tools.dependency.support;
 import com.azure.spring.dev.tools.dependency.configuration.DependencyProperties;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 
 public class SpringBootReleaseNotesReader {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final DependencyProperties dependencyProperties;
     static final String CONTRIBUTORS_INFO = "<h2> <g-emoji class=\"g-emoji\" alias=\"heart\" "
         + "fallback-src=\"https://github.githubassets.com/images/icons/emoji/unicode/2764.png\">  ❤️ </g-emoji> "
         + "Contributors.*";
 
-    public SpringBootReleaseNotesReader(RestTemplate restTemplate,
+    public SpringBootReleaseNotesReader(RestClient restClient,
                                         DependencyProperties dependencyProperties) {
-        this.restTemplate = restTemplate;
+        this.restClient = restClient;
         this.dependencyProperties = dependencyProperties;
     }
 
@@ -26,7 +26,7 @@ public class SpringBootReleaseNotesReader {
 
     public String getReleaseNotes(String version) {
         String url = getUrl(version);
-        String htmlContents = restTemplate.getForObject(url, String.class);
+        String htmlContents = restClient.get().uri(url).retrieve().body(String.class);
         return convertOutputString(url, htmlContents);
     }
 

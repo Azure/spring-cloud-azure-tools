@@ -5,13 +5,13 @@ import com.azure.spring.dev.tools.dependency.metadata.maven.VersionRange;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 class SpringInitializrMetadataReaderTest {
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.create();
     private final String actuatorInfoUrl = "https://start.spring.io/actuator/info";
     private final SpringInitializrMetadataReader springInitializrMetadataReader =
-        new SpringInitializrMetadataReader(restTemplate, new DependencyProperties());
+        new SpringInitializrMetadataReader(restClient, new DependencyProperties());
 
     @Test
     void lowerInclusive() {
@@ -43,8 +43,8 @@ class SpringInitializrMetadataReaderTest {
 
     @Test
     void testUrl() {
-        ResponseEntity<String> result = restTemplate.getForEntity(actuatorInfoUrl, String.class);
-        Assertions.assertEquals(200, result.getStatusCodeValue());
+        ResponseEntity<String> result = restClient.get().uri(actuatorInfoUrl).retrieve().toEntity(String.class);
+        Assertions.assertEquals(200, result.getStatusCode().value());
     }
 
     @Test

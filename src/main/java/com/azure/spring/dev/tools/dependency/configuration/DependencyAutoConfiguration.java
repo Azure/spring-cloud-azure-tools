@@ -5,12 +5,12 @@ import com.azure.spring.dev.tools.dependency.support.SpringCloudAzureCurrentVers
 import com.azure.spring.dev.tools.dependency.support.SpringCloudAzureSupportMetadataReader;
 import com.azure.spring.dev.tools.dependency.support.SpringInitializrMetadataReader;
 import com.azure.spring.dev.tools.dependency.support.SpringProjectMetadataReader;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.spring.initializr.versionresolver.DependencyManagementVersionResolver;
+import io.spring.initializr.versionresolver.MavenVersionResolver;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,40 +20,40 @@ import java.nio.file.Files;
 public class DependencyAutoConfiguration {
 
     @Bean
-    public DependencyManagementVersionResolver dependencyManagementVersionResolver() throws IOException {
-        return DependencyManagementVersionResolver.withCacheLocation(Files.createTempDirectory("version-resolver"
+    public MavenVersionResolver dependencyManagementVersionResolver() throws IOException {
+        return MavenVersionResolver.withCacheLocation(Files.createTempDirectory("version-resolver"
             + "-cache-"));
     }
 
     @Bean
-    public SpringProjectMetadataReader springBootReleaseMetadataReader(RestTemplate restTemplate,
+    public SpringProjectMetadataReader springBootReleaseMetadataReader(RestClient restClient,
                                                                        DependencyProperties properties) {
-        return new SpringProjectMetadataReader(restTemplate, properties);
+        return new SpringProjectMetadataReader(restClient, properties);
     }
 
     @Bean
-    public SpringCloudAzureSupportMetadataReader springCloudAzureSupportedMetadataReader(RestTemplate restTemplate,
+    public SpringCloudAzureSupportMetadataReader springCloudAzureSupportedMetadataReader(RestClient restClient,
                                                                                          DependencyProperties properties,
-                                                                                         ObjectMapper objectMapper) {
-        return new SpringCloudAzureSupportMetadataReader(restTemplate, properties, objectMapper);
+                                                                                         JsonMapper jsonMapper) {
+        return new SpringCloudAzureSupportMetadataReader(restClient, properties, jsonMapper);
     }
 
     @Bean
-    public SpringInitializrMetadataReader springCloudVersionRangesMetadataReader(RestTemplate restTemplate,
+    public SpringInitializrMetadataReader springCloudVersionRangesMetadataReader(RestClient restClient,
                                                                                  DependencyProperties properties) {
-        return new SpringInitializrMetadataReader(restTemplate, properties);
+        return new SpringInitializrMetadataReader(restClient, properties);
     }
 
     @Bean
-    public SpringCloudAzureCurrentVersionReader springCloudAzureCurrentVersionReader(RestTemplate restTemplate,
+    public SpringCloudAzureCurrentVersionReader springCloudAzureCurrentVersionReader(RestClient restClient,
                                                                                      DependencyProperties properties) {
-        return new SpringCloudAzureCurrentVersionReader(restTemplate, properties);
+        return new SpringCloudAzureCurrentVersionReader(restClient, properties);
     }
 
     @Bean
-    public SpringBootReleaseNotesReader springBootReleaseNotesReader(RestTemplate restTemplate,
+    public SpringBootReleaseNotesReader springBootReleaseNotesReader(RestClient restClient,
                                                                      DependencyProperties properties) {
-        return new SpringBootReleaseNotesReader(restTemplate, properties);
+        return new SpringBootReleaseNotesReader(restClient, properties);
     }
 
 }

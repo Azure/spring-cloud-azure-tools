@@ -30,9 +30,13 @@ public class TestParseMavenPom {
     public static void main(String[] args) throws Exception {
         Path cacheLocation = Paths.get("~/.m2/repository");//Files.createTempDirectory("version-resolver-cache-");
 
-        MavenResolver resolver = new MavenResolver(cacheLocation);
-        resolver.afterPropertiesSet();
+        try (MavenResolver resolver = new MavenResolver(cacheLocation)) {
+            resolver.afterPropertiesSet();
+            parsePom(resolver);
+        }
+    }
 
+    private static void parsePom(MavenResolver resolver) throws Exception {
         File projectPomFile = Paths.get("/Users/stliu/pom.xml").toAbsolutePath().toFile();
         DefaultModelBuildingRequest modelBuildingRequest = new DefaultModelBuildingRequest()
             .setPomFile(projectPomFile)
