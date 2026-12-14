@@ -11,11 +11,21 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK 11
+      - name: Set up JDK 17
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '11'
+          java-version: '17'
           cache: maven
       - name: Build with Maven
-        run: mvn clean test
+        run: |
+          mvn -B clean verify
+          mvn -B -f spring-reference-intellij/pom.xml clean verify
+      - name: Verify the generated IntelliJ reference
+        run: |
+          output_dir="$(mktemp -d)"
+          trap 'rm -f -- "$output_dir/spring-reference-intellij/spring-reference.yaml"; rmdir -- "$output_dir/spring-reference-intellij" "$output_dir"' EXIT
+          mkdir "$output_dir/spring-reference-intellij"
+          cd "$output_dir"
+          java -jar "$GITHUB_WORKSPACE/spring-reference-intellij/target/spring-reference-intellij-0.0.1-SNAPSHOT.jar"
+          diff -u "$GITHUB_WORKSPACE/spring-reference-intellij/spring-reference.yaml" spring-reference-intellij/spring-reference.yaml

@@ -8,10 +8,9 @@ import com.azure.spring.dev.tools.dependency.metadata.spring.ReleaseStatus;
 import com.azure.spring.dev.tools.dependency.support.SpringCloudAzureSupportMetadataReader;
 import com.azure.spring.dev.tools.dependency.support.SpringInitializrMetadataReader;
 import com.azure.spring.dev.tools.dependency.support.SpringProjectMetadataReader;
-import com.fasterxml.jackson.core.util.DefaultIndenter;
-import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.core.util.DefaultIndenter;
+import tools.jackson.core.util.DefaultPrettyPrinter;
+import tools.jackson.databind.json.JsonMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,17 +47,17 @@ public class UpdateSpringCloudAzureSupportFileRunner implements CommandLineRunne
     private final SpringProjectMetadataReader springProjectMetadataReader;
     private final Map<String, VersionRange> springCloudCompatibleSpringBootVersionRanges;
     private final Map<String, SpringCloudAzureSupportMetadata> azureSupportMetadataMap;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
     private final boolean includeRc;
 
     public UpdateSpringCloudAzureSupportFileRunner(SpringProjectMetadataReader springProjectMetadataReader,
                                                    SpringInitializrMetadataReader springInitializrMetadataReader,
                                                    SpringCloudAzureSupportMetadataReader azureSupportMetadataReader,
-                                                   ObjectMapper objectMapper,
+                                                   JsonMapper jsonMapper,
                                                    @Value("${update-spring-cloud-azure-support-file.include-rc:false}")
                                                    boolean includeRc) {
         this.springProjectMetadataReader = springProjectMetadataReader;
-        this.objectMapper = objectMapper;
+        this.jsonMapper = jsonMapper;
         this.includeRc = includeRc;
         this.springCloudCompatibleSpringBootVersionRanges =
             springInitializrMetadataReader.getCompatibleSpringBootVersions("spring-cloud");
@@ -127,12 +126,10 @@ public class UpdateSpringCloudAzureSupportFileRunner implements CommandLineRunne
     private void writeToFile(List<SpringCloudAzureSupportMetadata> result) throws IOException {
         try (BufferedWriter bufferedWriter = new BufferedWriter(
             new FileWriter("spring-cloud-azure-supported-spring.json"))) {
-            objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+            DefaultPrettyPrinter prettyPrinter = new DefaultPrettyPrinter()
+                .withArrayIndenter(DefaultIndenter.SYSTEM_LINEFEED_INSTANCE);
 
-            DefaultPrettyPrinter prettyPrinter = new DefaultPrettyPrinter();
-            prettyPrinter.indentArraysWith(DefaultIndenter.SYSTEM_LINEFEED_INSTANCE);
-
-            bufferedWriter.write(this.objectMapper.writer(prettyPrinter).writeValueAsString(result));
+            bufferedWriter.write(this.jsonMapper.writer().with(prettyPrinter).writeValueAsString(result));
             bufferedWriter.newLine();
         }
     }

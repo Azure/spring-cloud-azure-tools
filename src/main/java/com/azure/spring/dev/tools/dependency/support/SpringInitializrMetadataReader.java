@@ -4,7 +4,7 @@ import com.azure.spring.dev.tools.dependency.configuration.DependencyProperties;
 import com.azure.spring.dev.tools.dependency.metadata.maven.Version;
 import com.azure.spring.dev.tools.dependency.metadata.maven.VersionRange;
 import com.azure.spring.dev.tools.dependency.metadata.spring.initializr.ActuatorInfoMetadata;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Map;
 import java.util.Objects;
@@ -17,13 +17,13 @@ import java.util.stream.Collectors;
  */
 public class SpringInitializrMetadataReader {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final String actuatorInfoUrl;
     static final Pattern VERSION_RANGE_PATTERN = Pattern.compile("^([><])(=*)(.*)");
 
-    public SpringInitializrMetadataReader(RestTemplate restTemplate,
+    public SpringInitializrMetadataReader(RestClient restClient,
                                           DependencyProperties dependencyProperties) {
-        this.restTemplate = restTemplate;
+        this.restClient = restClient;
         this.actuatorInfoUrl = dependencyProperties.getInitializr().getActuatorInfoUrl();
     }
 
@@ -34,7 +34,8 @@ public class SpringInitializrMetadataReader {
      * @return The compatibility version between the project bom and Spring Boot versions.
      */
     public Map<String, VersionRange> getCompatibleSpringBootVersions(String projectId) {
-        ActuatorInfoMetadata metadata = restTemplate.getForObject(actuatorInfoUrl, ActuatorInfoMetadata.class);
+        ActuatorInfoMetadata metadata =
+            restClient.get().uri(actuatorInfoUrl).retrieve().body(ActuatorInfoMetadata.class);
 
         Objects.requireNonNull(metadata);
         return metadata.getServiceBomMap()

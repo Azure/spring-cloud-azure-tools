@@ -13,12 +13,14 @@ class SpringBootReleaseNotesReaderTest {
 
     @Test
     void testConvertOutputString() {
-        String htmlContents = "<h2>\n Bug Fixes\n <ul>\n <li>\n Contributors \n </li>\n";
+        String htmlContents = "<div class=\"markdown-body my-3\"><h2>Bug Fixes</h2>\n"
+            + "<ul><li>Keep &amp; parse this fix</li></ul></div>";
         String releaseNotesContents = springBootReleaseNotesReader.convertOutputString(releaseNotesUrl, htmlContents);
 
         Assertions.assertEquals(1, releaseNotesContents.trim().split("\n").length);
         Assertions.assertEquals(-1, releaseNotesContents.indexOf("h2"));
-        Assertions.assertEquals(-1, releaseNotesContents.indexOf("Contributors"));
+        Assertions.assertTrue(releaseNotesContents.contains("<h4>Bug Fixes</h4>"));
+        Assertions.assertTrue(releaseNotesContents.contains("<li>Keep &amp; parse this fix</li>"));
         Assertions.assertNotEquals(-1, releaseNotesContents.indexOf(releaseNotesUrl));
         Assertions.assertTrue(releaseNotesContents.startsWith("<details><summary>Release notes</summary>"));
         Assertions.assertTrue(releaseNotesContents.endsWith("</details>"));

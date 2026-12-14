@@ -1,18 +1,17 @@
 package com.azure.spring.dev.tools.dependency.support;
 
-import org.junit.jupiter.api.Assertions;
+import com.azure.spring.dev.tools.dependency.metadata.spring.ReleaseStatus;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@SpringBootTest(properties = "debug=false")
 class SpringProjectMetadataReaderTest {
-    private final RestTemplate restTemplate = new RestTemplate();
-    private final String springMetadataUrl = "https://spring.io/project_metadata/";
-
     @Test
-    void testUrl() {
-        ResponseEntity<String> result = restTemplate.getForEntity(springMetadataUrl + "spring-boot", String.class);
-        Assertions.assertEquals(200, result.getStatusCodeValue());
+    void readsReleaseMetadataThroughTheConfiguredClient(@Autowired SpringProjectMetadataReader reader) {
+        assertTrue(reader.getCurrentVersion(ReleaseStatus.GENERAL_AVAILABILITY).isPresent());
     }
 
 }

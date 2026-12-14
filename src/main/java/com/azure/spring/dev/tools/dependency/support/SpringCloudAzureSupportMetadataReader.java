@@ -2,10 +2,10 @@ package com.azure.spring.dev.tools.dependency.support;
 
 import com.azure.spring.dev.tools.dependency.configuration.DependencyProperties;
 import com.azure.spring.dev.tools.dependency.metadata.azure.SpringCloudAzureSupportMetadata;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.List;
 
@@ -15,16 +15,16 @@ import java.util.List;
  */
 public class SpringCloudAzureSupportMetadataReader {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final String supportMetadataUrl;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
 
-    public SpringCloudAzureSupportMetadataReader(RestTemplate restTemplate,
+    public SpringCloudAzureSupportMetadataReader(RestClient restClient,
                                                  DependencyProperties dependencyProperties,
-                                                 ObjectMapper objectMapper) {
-        this.restTemplate = restTemplate;
+                                                 JsonMapper jsonMapper) {
+        this.restClient = restClient;
         this.supportMetadataUrl = dependencyProperties.getAzure().getSupportMetadataUrl();
-        this.objectMapper = objectMapper;
+        this.jsonMapper = jsonMapper;
     }
 
     /**
@@ -33,10 +33,10 @@ public class SpringCloudAzureSupportMetadataReader {
      */
     public List<SpringCloudAzureSupportMetadata> getAzureSupportMetadata() {
         // Github always return text/plain
-        String response = this.restTemplate.getForObject(supportMetadataUrl, String.class);
+        String response = this.restClient.get().uri(supportMetadataUrl).retrieve().body(String.class);
         try {
-            return this.objectMapper.readValue(response, new TypeReference<List<SpringCloudAzureSupportMetadata>>() { });
-        } catch (JsonProcessingException e) {
+            return this.jsonMapper.readValue(response, new TypeReference<List<SpringCloudAzureSupportMetadata>>() { });
+        } catch (JacksonException e) {
             throw new IllegalStateException(e);
         }
     }
