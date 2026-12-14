@@ -1,9 +1,9 @@
-FROM mcr.microsoft.com/openjdk/jdk:17-mariner as builder
+FROM mcr.microsoft.com/openjdk/jdk:25-mariner as builder
 ARG JAR_FILE=target/*.jar
 COPY ${JAR_FILE} application.jar
 RUN java -Djarmode=layertools -jar application.jar extract
 
-FROM mcr.microsoft.com/openjdk/jdk:17-mariner
+FROM mcr.microsoft.com/openjdk/jdk:25-mariner
 VOLUME /tmp
 COPY --from=builder dependencies/ ./
 COPY --from=builder spring-boot-loader/ ./
