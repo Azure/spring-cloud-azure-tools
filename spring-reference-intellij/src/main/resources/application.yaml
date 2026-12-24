@@ -80,6 +80,7 @@ spring.cloud.azure.reference:
     - artifact-id: "spring-cloud-azure-starter-keyvault"
       azure-service: keyvault
       ms-docs-link: https://learn.microsoft.com/azure/key-vault/
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/keyvault/
       description: |
         Microsoft's Spring Boot Starter helps developers to finish the auto-configuration of
         Azure Key Vault.
@@ -106,6 +107,7 @@ spring.cloud.azure.reference:
     - artifact-id: "spring-cloud-azure-starter-storage"
       azure-service: storage
       ms-docs-link: https://docs.microsoft.com/azure/storage/
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/storage/
       description: |
         Microsoft's Spring Boot Starter helps developers to finish the auto-configuration of
         Azure Storage, and implements Spring Resource abstraction for Azure Storage
@@ -178,6 +180,7 @@ spring.cloud.azure.reference:
       azure-service: eventhubs
       contains-source-code: true
       ms-docs-link: https://docs.microsoft.com/azure/developer/java/spring-framework/spring-cloud-azure#spring-integration-support
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/eventhubs/spring-cloud-azure-starter-integration-eventhubs/
       description: |
         Microsoft's Spring Integration extension for Azure Event Hubs. Spring Integration extends
         the Spring programming model to support well-known Enterprise Integration Patterns.
@@ -186,6 +189,7 @@ spring.cloud.azure.reference:
       azure-service: servicebus
       contains-source-code: true
       ms-docs-link: https://docs.microsoft.com/azure/developer/java/spring-framework/spring-cloud-azure#spring-integration-support
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/servicebus/spring-cloud-azure-starter-integration-servicebus/
       description: |
         Microsoft's Spring Integration extension for Azure Service Bus. Spring Integration extends
         the Spring programming model to support well-known Enterprise Integration Patterns.
@@ -195,6 +199,7 @@ spring.cloud.azure.reference:
       azure-sub-service: queues
       contains-source-code: true
       ms-docs-link: https://docs.microsoft.com/azure/developer/java/spring-framework/spring-cloud-azure#spring-integration-support
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/storage/spring-cloud-azure-starter-integration-storage-queue/
       description: |
         Microsoft's Spring Integration extension for Azure Storage Queue. Spring Integration extends
         the Spring programming model to support well-known Enterprise Integration Patterns.
@@ -247,6 +252,7 @@ spring.cloud.azure.reference:
     - artifact-id: "spring-cloud-azure-testcontainers"
       azure-service: testcontainers
       github-link: https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring/spring-cloud-azure-testcontainers
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/spring-cloud-azure-testcontainers/
       description: |
         Microsoft's Spring Cloud Azure lib helps developers to use testcontainers to test Cosmos,
         Storage Blob, Storage Queue.
@@ -254,6 +260,7 @@ spring.cloud.azure.reference:
     - artifact-id: "spring-cloud-azure-docker-compose"
       azure-service: dockercompose
       github-link: https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring/spring-cloud-azure-docker-compose
+      sample-link: https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/spring-cloud-azure-docker-compose/
       description: |
         Microsoft's Spring Cloud Azure lib helps developers to use Docker Compose, now it
         supports Azure Storage Blob and Azure Storage Queue.
@@ -550,7 +557,7 @@ spring.cloud.azure.reference:
   compatibilities:
     - artifact-id: spring-cloud-azure-dependencies
       lowest-spring-boot-version: 2.5.0
-      highest-spring-boot-version: 4.1.2
+      highest-spring-boot-version: 4.2.0
       mappings:
         - lowest-spring-boot-version: 2.5.0
           highest-spring-boot-version: 2.5.15
@@ -580,11 +587,11 @@ spring.cloud.azure.reference:
           highest-spring-boot-version: 3.5.14
           version: 6.6.0
         - lowest-spring-boot-version: 4.0.0
-          highest-spring-boot-version: 4.1.2
-          version: 7.5.0
+          highest-spring-boot-version: 4.2.0
+          version: 7.6.0
     - artifact-id: spring-cloud-azure-starter-data-redis-lettuce
       lowest-spring-boot-version: 3.0.0
-      highest-spring-boot-version: 4.1.2
+      highest-spring-boot-version: 4.2.0
       mappings:
         - lowest-spring-boot-version: 3.0.0
           highest-spring-boot-version: 3.0.13
@@ -605,11 +612,11 @@ spring.cloud.azure.reference:
           highest-spring-boot-version: 3.5.14
           version: 6.6.0
         - lowest-spring-boot-version: 4.0.0
-          highest-spring-boot-version: 4.1.2
-          version: 7.5.0
+          highest-spring-boot-version: 4.2.0
+          version: 7.6.0
     - artifact-id: spring-cloud-azure-testcontainers
       lowest-spring-boot-version: 3.0.0
-      highest-spring-boot-version: 4.1.2
+      highest-spring-boot-version: 4.2.0
       mappings:
         - lowest-spring-boot-version: 3.0.0
           highest-spring-boot-version: 3.0.13
@@ -630,11 +637,11 @@ spring.cloud.azure.reference:
           highest-spring-boot-version: 3.5.14
           version: 6.6.0
         - lowest-spring-boot-version: 4.0.0
-          highest-spring-boot-version: 4.1.2
-          version: 7.5.0
+          highest-spring-boot-version: 4.2.0
+          version: 7.6.0
     - artifact-id: spring-cloud-azure-docker-compose
       lowest-spring-boot-version: 3.0.0
-      highest-spring-boot-version: 4.1.2
+      highest-spring-boot-version: 4.2.0
       mappings:
         - lowest-spring-boot-version: 3.0.0
           highest-spring-boot-version: 3.0.13
@@ -655,11 +662,11 @@ spring.cloud.azure.reference:
           highest-spring-boot-version: 3.5.14
           version: 6.6.0
         - lowest-spring-boot-version: 4.0.0
-          highest-spring-boot-version: 4.1.2
-          version: 7.5.0
+          highest-spring-boot-version: 4.2.0
+          version: 7.6.0
   versions:
     - artifact-id: spring-cloud-azure-dependencies
-      ga-version: 7.5.0
+      ga-version: 7.6.0
     - artifact-id: azure-security-keyvault-jca
       ga-version: 2.10.1
 
