@@ -18,6 +18,8 @@ Both Maven projects in this repository use Spring Boot 4.2 and require Java 17 o
 
 Run `mvn verify` and `mvn -f spring-reference-intellij/pom.xml verify` to check both projects. The tools use Spring's `RestClient` and Jackson 3. The [build workflow](./.github/workflows/build.yml) also regenerates the IntelliJ reference in a temporary directory and compares it with the checked-in YAML.
 
+The Spring Initializr endpoint availability check is opt-in because it depends on an external service. To run it, use `mvn -Dtest=SpringInitializrMetadataReaderTest -Dspring.initializr.live-test=true test`. The default tests verify metadata parsing and HTTP errors with simulated responses.
+
 See [this](./automate-test-spring-boot-and-spring-cloud-compatibility.md) for details about the automation process.
 
 ## Contributing
