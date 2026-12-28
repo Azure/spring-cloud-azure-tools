@@ -251,7 +251,10 @@ public class SpringReferenceIntellijApplication implements CommandLineRunner {
         if (springArtifactSpec.isV4()) {
             result.add(new GitHubLink(artifactId, version, springArtifactSpec.isBom()));
             if (springArtifactSpec.isHasSampleLink() && !springArtifactSpec.isBom()) {
-                result.add(new SampleLink(artifactId, version, springArtifactSpec.getAzureService()));
+                String sampleLink = springArtifactSpec.getSampleLink();
+                result.add(sampleLink == null
+                    ? new SampleLink(artifactId, springArtifactSpec.getAzureService())
+                    : new SampleLink(sampleLink));
             }
         } else {
             if (springArtifactSpec.getGithubLink() != null) {
